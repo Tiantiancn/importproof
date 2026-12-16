@@ -1,0 +1,53 @@
+name: Pilot enquiry
+description: Ask about the ImportProof CSV audit pilot without sharing customer data.
+title: "[Pilot enquiry] "
+labels:
+  - pilot-inquiry
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not include customer rows, email addresses, phone numbers, attachments, credentials, or other private data.
+
+        ImportProof is a local-first pilot for one-off CRM lead CSV imports. Billing and private customer-file intake are not connected on this public site.
+  - type: input
+    id: workflow
+    attributes:
+      label: CRM or import workflow
+      description: Which system and type of lead import are you working with?
+      placeholder: Example - HubSpot contact import from an event list
+    validations:
+      required: true
+  - type: input
+    id: row-range
+    attributes:
+      label: Approximate data-row range
+      description: A range is enough; do not paste rows.
+      placeholder: Example - 500 to 2,000 rows
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What makes the pre-import cleanup hard?
+      description: Describe field problems, duplicate review, change tracking, or handoff issues. Use fictional examples only.
+      placeholder: We need to explain which fields changed and which possible duplicates still need review.
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: What would you like to discuss?
+      options:
+        - Workflow feedback
+        - A fictional 25-row demonstration
+        - Product-fit questions
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy-ack
+    attributes:
+      label: Public-data acknowledgement
+      options:
+        - label: I confirm this public issue contains no customer rows, contact details, credentials, or other private data.
+          required: true

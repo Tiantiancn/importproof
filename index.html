@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ImportProof audits and cleans CRM spreadsheets locally, with a cell-level change log and review report.">
+  <meta name="theme-color" content="#123d34">
+  <title>ImportProof — Know what changed before your CRM import</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ImportProof home">
+      <span class="brand-mark" aria-hidden="true">IP</span>
+      <span>ImportProof</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#why">Why audit</a>
+      <a href="#workflow">How it works</a>
+      <a href="https://github.com/Tiantiancn/importproof/issues/new?template=pilot-inquiry.yml" target="_blank" rel="noopener noreferrer">Pilot enquiry</a>
+      <a class="button small" href="ImportProof-Portable.html?demo=1">Audit a sample</a>
+    </nav>
+  </header>
+
+  <main id="main" class="landing-main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Local-first CRM data hygiene</p>
+        <h1 id="hero-title">Know exactly what changed before your <em>CRM import.</em></h1>
+        <p class="hero-lede">Clean lead lists with conservative rules, inspect every normalized field, and export a change log your team can actually trust.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="ImportProof-Portable.html?demo=1">Audit the sample file <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#report">See the deliverable</a>
+        </div>
+        <p class="microcopy">No account. No file upload. No macros. The pilot build runs entirely in your browser.</p>
+      </div>
+
+      <div class="hero-art" aria-label="Example ImportProof audit report">
+        <div class="audit-window">
+          <div class="window-bar">
+            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>batch_2026-12_q4-leads.csv</span>
+            <span>local · v1</span>
+          </div>
+          <div class="audit-canvas">
+            <h2>Import audit ready.</h2>
+            <p>Every change has an owner, a rule, and a source row.</p>
+            <div class="metric-strip">
+              <div><strong>1,284</strong><span>rows</span></div>
+              <div><strong>43</strong><span>removed</span></div>
+              <div><strong>218</strong><span>changed cells</span></div>
+            </div>
+            <div class="change-card">
+              <span class="row-id">R-000038</span>
+              <div>
+                <span class="column-name">email_address</span>
+                <span class="before">MAYA@EXAMPLE.COM</span>
+                <span class="after">maya@example.com</span>
+                <span class="rule">rule: case-insensitive email</span>
+              </div>
+            </div>
+            <div class="change-card">
+              <span class="row-id">R-000104</span>
+              <div>
+                <span class="column-name">phone</span>
+                <span class="before">+1 (415) 555-0139</span>
+                <span class="after">+14155550139</span>
+                <span class="rule">rule: punctuation only · digits preserved</span>
+              </div>
+            </div>
+            <div class="change-card">
+              <span class="row-id">R-000221</span>
+              <div>
+                <span class="column-name">created_at</span>
+                <span class="before">January 8th, 2026</span>
+                <span class="after">2026-01-08</span>
+                <span class="rule">rule: unambiguous date</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="float-badge"><b>0</b> bytes sent to a server</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="proof-band">
+    <div class="proof-band-inner">
+      <span>Reversible through the audit log</span>
+      <span>Ambiguous dates are never guessed</span>
+      <span>Blank emails are never used to merge</span>
+      <span>Built for HubSpot, Salesforce, Pipedrive &amp; flat-file imports</span>
+    </div>
+  </div>
+
+  <main>
+    <section id="why" class="section landing-main">
+      <div class="section-head">
+        <p class="eyebrow">The trust gap</p>
+        <h2>A clean-looking file can still be an unexplainable file.</h2>
+        <p>Your CRM import is only as dependable as the reviewer’s ability to answer one question: why does this row look different now?</p>
+      </div>
+      <div class="trust-grid">
+        <article class="trust-card">
+          <span class="card-number">01</span>
+          <h3>The silent overwrite</h3>
+          <p>Someone trims, lowercases, and deletes rows across three tabs. The import succeeds, but nobody can prove which value changed or why.</p>
+        </article>
+        <article class="trust-card">
+          <span class="card-number">02</span>
+          <h3>The useful receipt</h3>
+          <p>ImportProof keeps the source row, field, old value, new value, and rule for each change. Review is a filtered export, not a memory exercise.</p>
+        </article>
+        <article class="trust-card">
+          <span class="card-number">03</span>
+          <h3>The privacy shortcut</h3>
+          <p>Lead data is sensitive. The audit engine runs in the browser, which means the pilot workflow does not require uploading your list to us.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow" class="section landing-main">
+      <div class="section-head">
+        <p class="eyebrow">Three deliberate passes</p>
+        <h2>From messy export to reviewable batch.</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-no">PASS 01</span>
+          <h3>Drop in the raw export</h3>
+          <p>Comma, semicolon, tab, and pipe files are detected automatically. Quoted commas, escaped quotes, CRLF endings, and multiline fields stay intact.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">PASS 02</span>
+          <h3>Choose conservative fixes</h3>
+          <p>Trim padding, lowercase email, tidy phone punctuation, and standardize only unambiguous dates. Flag duplicates first; merge or remove only when selected.</p>
+        </article>
+        <article class="step">
+          <span class="step-no">PASS 03</span>
+          <h3>Export the evidence pack</h3>
+          <p>Get a cleaned CSV, row-level audit log, human-readable Markdown summary, and a machine-readable manifest for the batch record.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="report" class="section landing-main">
+      <div class="section-head">
+        <p class="eyebrow">The deliverable</p>
+        <h2>Not just cleaned rows. A reviewable batch.</h2>
+        <p>A status column separates what is ready from what deserves human judgment. Removed rows remain represented in the audit trail.</p>
+      </div>
+      <div class="report-shell">
+        <div class="report-inner">
+          <div class="report-top">
+            <div>
+              <h3>Q4 webinar leads — pre-import audit</h3>
+              <p>source: q4-webinar-raw.csv · generated locally</p>
+            </div>
+            <span class="pill good"><span class="dot"></span>Evidence pack ready</span>
+          </div>
+          <div class="report-grid">
+            <div class="report-stats" aria-label="Example report metrics">
+              <div class="report-stat"><strong>1,284</strong><span>input rows</span></div>
+              <div class="report-stat"><strong>1,241</strong><span>rows kept</span></div>
+              <div class="report-stat"><strong>37</strong><span>need review</span></div>
+              <div class="report-stat"><strong>218</strong><span>cells changed</span></div>
+            </div>
+            <div class="report-log" aria-label="Example audit entries">
+              <div class="log-row head"><span>Record</span><span>Field</span><span>Before</span><span>After / rule</span></div>
+              <div class="log-row"><span>R-000038</span><span>email_address</span><span class="old">MAYA@EXAMPLE.COM</span><span class="new">maya@example.com<span class="rule">email_lowercase_trim</span></span></div>
+              <div class="log-row"><span>R-000104</span><span>phone</span><span class="old">+1 (415) 555-0139</span><span class="new">+14155550139<span class="rule">phone_punctuation</span></span></div>
+              <div class="log-row"><span>R-000221</span><span>created_at</span><span class="old">January 8th, 2026</span><span class="new">2026-01-08<span class="rule">unambiguous_date_iso</span></span></div>
+              <div class="log-row"><span>R-000391</span><span>notes</span><span class="old">=HYPERLINK(…)</span><span class="new">'=HYPERLINK(…)<span class="rule">spreadsheet_formula_guard</span></span></div>
+            </div>
+          </div>
+          <div class="report-footer">
+            <span>The summary exposes counts and rules without copying raw lead data into the report.</span>
+            <span>Illustrative batch metrics · not customer data</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pilot" class="section landing-main">
+      <div class="section-head">
+        <p class="eyebrow">Pilot pricing</p>
+        <h2>A one-off job should not need another subscription.</h2>
+        <p>ImportProof is being positioned for teams and consultants who clean a batch occasionally. Subscription CRMs solve a different problem.</p>
+      </div>
+      <div class="price-wrap">
+        <article class="price-card featured">
+          <span class="price-label">Proposed founding price</span>
+          <div class="price">$39 <small>USD / audit batch</small></div>
+          <h3>One batch. One complete evidence pack.</h3>
+          <p>For a single CRM migration or campaign list up to 2,000 data rows. No recurring plan and no per-seat math.</p>
+          <ul class="price-features">
+            <li>Cleaned CSV with provenance and review status</li>
+            <li>Cell-level audit log and Markdown summary</li>
+            <li>Duplicate flag, exact removal, or conservative merge</li>
+            <li>Source processing stays on the operator’s machine</li>
+          </ul>
+          <a class="button primary" href="ImportProof-Portable.html?demo=1">Inspect the working pilot <span aria-hidden="true">→</span></a>
+          <p class="pricing-note"><strong>Billing is intentionally disconnected in this pilot.</strong> No checkout can be completed here and no payment is collected.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-label">Why this wedge first</span>
+          <h3>Less workflow software. More proof for one import.</h3>
+          <p>Existing lead-cleanup tools can cost $40–$100 per month because they are built as ongoing data-management suites. A small team doing one migration mostly needs a careful batch output and a defensible record.</p>
+          <ul class="price-features">
+            <li>Low fulfillment cost: deterministic software plus a short QA checklist</li>
+            <li>Natural buyer: RevOps leads, CRM consultants, migration agencies</li>
+            <li>Clear validation signal: a paid pilot before adding integrations</li>
+            <li>Later expansion: saved rule profiles, team licenses, white-label reports</li>
+          </ul>
+          <div class="notify-box" style="margin-top: 25px;">
+            <strong>What must be connected before launch</strong>
+            <p>A merchant-of-record checkout, refund terms, a public privacy notice, and an approved publishing channel. None are being faked here.</p>
+            <a class="button secondary small" href="https://github.com/Tiantiancn/importproof/issues/new?template=pilot-inquiry.yml" target="_blank" rel="noopener noreferrer">Request a pilot conversation</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand" href="index.html" aria-label="ImportProof home">
+        <span class="brand-mark" aria-hidden="true">IP</span>
+        <span>ImportProof</span>
+      </a>
+      <p style="margin-top: 12px;">Pilot product. “Ready” means no built-in rule flagged a row; it is not a claim that a lead is real, consented, or lawful to contact.</p>
+    </div>
+    <div class="footer-links">
+      <a href="ImportProof-Portable.html">Open tool</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/Tiantiancn/importproof" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
